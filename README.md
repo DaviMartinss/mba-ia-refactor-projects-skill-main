@@ -4,16 +4,16 @@ Entrega do desafio **"Criação de Skills — Refatoração Arquitetural Automat
 
 ## Features
 
-- Multi-stack architecture audit engine (Python/Flask + Node/Express)
-- End-to-end MVC refactoring pipeline (detect → report → transform)
-- Security-grade anti-pattern detection system
-- SOLID/MVC architectural compliance analysis
-- Structured audit reports with severity scoring (CRITICAL → LOW)
-- Human-in-the-loop approval gate before mutation
-- Stack-agnostic static analysis layer
-- Detection of deprecated APIs across ecosystems
-- Automatic layer separation (Routes, Controllers, Services, Repositories)
-- Transformation-based refactoring playbook
+- Engine de auditoria arquitetural multi-stack (Python/Flask + Node/Express)
+- Pipeline completo de refatoração MVC (detectar → reportar → transformar)
+- Sistema de detecção de anti-patterns com foco em segurança
+- Análise de conformidade arquitetural baseada em SOLID e MVC
+- Relatórios estruturados com classificação de severidade (CRITICAL → LOW)
+- Ponto de aprovação humana antes de qualquer alteração no código (human-in-the-loop)
+- Camada de análise estática agnóstica de tecnologia
+- Detecção de APIs depreciadas em diferentes ecossistemas
+- Separação automática de camadas (Routes, Controllers, Services, Repositories)
+- Playbook de refatoração baseado em transformações determinísticas
 
 A skill foi validada e executada com sucesso em 3 cenários distintos fornecidos no repositório base:
 1. **`code-smells-project`**
@@ -22,71 +22,72 @@ A skill foi validada e executada com sucesso em 3 cenários distintos fornecidos
 
 ---
 
-## Executive Summary
+## Resumo Executivo
 
-The `refactor-arch` system was designed as a deterministic pipeline to analyze and modernize legacy backends into a clean MVC architecture.
+O sistema refactor-arch foi projetado como um pipeline determinístico para analisar e modernizar backends legados, transformando-os em uma arquitetura MVC limpa e consistente.
 
-The engine operates through:
+O engine opera através de:
 
-1. Static project structure and stack inference
-2. Security and architecture audit phase
-3. Automated MVC transformation phase
+1. Análise da estrutura do projeto e inferência de stack
+2. Fase de auditoria de segurança e arquitetura
+3. Fase de transformação automática para MVC
 
-The system was validated against 3 intentionally vulnerable legacy systems and consistently detected:
+O sistema foi validado em 3 sistemas legados propositalmente vulneráveis e conseguiu identificar de forma consistente:
+
 - SQL Injection
-- Missing authentication controls
-- Weak cryptographic implementations
-- God Classes
-- N+1 query patterns
-- Transactional inconsistencies
-- Deprecated API usage
-- Architectural boundary violations
+- Falhas de controle de autenticação
+- Implementações criptográficas fracas
+- God Classes (classes excessivamente centralizadas)
+- Padrões de N+1 queries
+- Inconsistências transacionais
+- Uso de APIs depreciadas
+- Violações de limites arquiteturais
 
-A total of 43 findings were identified, including 15 CRITICAL security vulnerabilities.
+No total, foram identificados 43 achados, incluindo 15 vulnerabilidades classificadas como CRÍTICAS.
 
 ---
 
-## Design Principles
+## Princípios de Design
 
-The system was built around the following engineering principles:
+O sistema foi construído com base nos seguintes princípios de engenharia:
 
-- **Deterministic detection over heuristic inference**
-- **Stack-agnostic static analysis instead of framework-specific rules**
-- **Strict separation between analysis, reporting, and mutation phases (no side effects during detection)**
-- **Human-in-the-loop approval before any destructive operation**
-- **Transformation-driven refactoring instead of full rewrite strategies**
+- **Detecção determinística em vez de inferência heurística**
+- **Análise estática agnóstica de stack, sem regras específicas de framework**
+- **eparação estrita entre análise, relatório e mutação (sem efeitos colaterais durante a detecção)**
+- **Ponto de aprovação humana antes de qualquer operação destrutiva**
+- **Refatoração baseada em transformações, em vez de reescrita completa do sistema**
 
 ---
 
 ## Threat Model
 
-The `refactor-arch` engine assumes a zero-trust legacy environment where:
+O engine refactor-arch assume um ambiente legado de confiança zero (zero-trust), onde:
 
-- Codebases may contain intentional or accidental security vulnerabilities
-- No trust is placed on authentication, input validation, or persistence layers
-- Secrets may be exposed in source code or environment configurations
-- APIs are assumed to be publicly exposed by default (zero-trust assumption)
-- The system operates without prior knowledge of architectural integrity
-
----
-
-## Limitations
-
-- No runtime profiling or performance benchmarking
-- Static analysis only (no dynamic execution tracing)
-- Possible misclassification of domain-specific business rules
-- Refactoring assumes conventional MVC-compatible architectures
-- Limited awareness of event-driven or highly distributed systems
+- Os códigos podem conter vulnerabilidades intencionais ou acidentais
+- Nenhuma confiança é atribuída a autenticação, validação de entrada ou camada de persistência
+- Segredos podem estar expostos no código-fonte ou em variáveis de ambiente
+- APIs são consideradas expostas publicamente por padrão (premissa zero-trust)
+- O sistema opera sem conhecimento prévio da integridade arquitetural
 
 ---
 
-## Future Improvements
+## Limitações
 
-- Introduce AST-based semantic analysis beyond regex patterns
-- Add native support for microservices topology detection
-- Extend playbook for event-driven architectures (Kafka, RabbitMQ)
-- Enable automatic diff preview before mutation phase
-- Implement security risk scoring (0–100 vulnerability index)
+- Não realiza profiling de performance em tempo de execução
+- Análise exclusivamente estática (sem execução dinâmica do código)
+- Possível classificação incorreta de regras de negócio específicas do domínio
+- Refatoração baseada em arquitetura MVC convencional
+- Suporte limitado a sistemas altamente distribuídos ou orientados a eventos
+
+---
+
+## Melhorias Futuras
+
+- Introdução de análise semântica baseada em AST além de regex
+- Suporte nativo para detecção de topologias de microserviços
+- Expansão do playbook para arquiteturas orientadas a eventos (Kafka, RabbitMQ)
+- Pré-visualização automática de diffs antes da fase de mutação
+- Implementação de score de risco de segurança (índice de 0 a 100)
 
 ---
 
@@ -154,37 +155,38 @@ Abaixo está o resumo dos principais achados utilizados como base para calibrar 
 
 ---
 
-## How the Skill Works Internally
+## Como a Skill Funciona Internamente
 
-The system operates as a 3-phase deterministic pipeline:
+O sistema opera como um pipeline determinístico em 3 fases:
 
-### Phase 1 — Project Analysis
-- Language detection
-- Framework inference
-- Database identification
-- Architecture classification
+### Phase 1 — Fase 1 — Análise do Projeto
 
-### Phase 2 — Architecture Audit
-- Security anti-pattern detection
-- MVC boundary validation
-- Code quality assessment
-- Deprecated API detection
+- Detecção da linguagem
+- Inferência de framework
+- Identificação do banco de dados
+- Classificação da arquitetura
 
-Outputs structured findings with:
-- severity level
-- file-level evidence
-- business impact
-- remediation guidance
+### Phase 2 — Auditoria de Arquitetura
+- Detecção de anti-patterns de segurança
+- Validação de limites do MVC
+- Análise de qualidade de código
+- Identificação de APIs depreciadas
 
-### Phase 3 — Automated Refactor
-Applies deterministic transformations:
-- MVC layer separation
-- Service extraction
-- Authentication middleware injection
-- DTO sanitization
-- Transaction boundary enforcement
-- Repository abstraction
-- Centralized error handling
+Geração de achados estruturados contendo:
+- nível de severidade
+- evidência em nível de arquivo
+- impacto de negócio
+- recomendação de correção
+
+### Fase 3 — Refatoração Automatizada
+Aplica transformações determinísticas como:
+- separação de camadas MVC
+- extração de serviços (Service Layer)
+- injeção de middleware de autenticação
+- sanitização de DTOs
+- aplicação de limites transacionais
+- abstração de repositórios
+- centralização do tratamento de erros
 
 ---
 
@@ -206,25 +208,25 @@ Applies deterministic transformations:
 O `SKILL.md` atua apenas como orchestrator. Cada referência é carregada sob demanda por fase. A Fase 2 termina com um checkpoint explícito de aprovação humana antes da mutação.
 
 
-### Anti-patterns catalogados (18)
+### Catálogo de Anti-patterns (18)
 
-- **CRITICAL (6):** SQL Injection, Hardcoded Secrets, Weak Password Hashing, Missing Auth em endpoints críticos, Debug Mode exposto, God File
-- **HIGH (4):** Business Logic in Controller, Global Mutable State, Missing Transaction, Sensitive Data Leakage
-- **MEDIUM (5):** N+1 Queries, Validação duplicada, Deprecated APIs (por ecossistema), Bare Exception Handling, Fake Authentication
-- **LOW (3):** Logging inadequado, Magic Numbers, Anti-idiomatic patterns
+- **CRÍTICO (6):** SSQL Injection, Segredos hardcoded, Hashing de senha fraco, Falta de autenticação em endpoints críticos, Debug mode exposto, God File
+- **ALTO (4):** Lógica de negócio no controller, Estado global mutável, Falta de transação, Vazamento de dados sensíveis
+- **MÉDIO (5):** Consultas N+1, Validação duplicada, APIs depreciadas (por ecossistema), Exception handling inadequado, Fake authentication
+- **BAIXO (3):** Logging inadequado, Magic numbers, Anti-padrões de estilo/idiomáticos
 
 ---
-### Playbook de transformação (14 padrões)
+Playbook de Transformação (14 padrões)
 
 Inclui refactors determinísticos como:
 - parameterized queries
-- bcrypt migration
-- service layer extraction
-- transaction wrapping
-- DTO sanitization
-- repository pattern introduction
-- centralized error handling
-- removal of god objects
+- migração para bcrypt
+- extração de service layer
+- encapsulamento de transações
+- sanitização de DTOs
+- introdução de repository pattern
+- centralização de tratamento de erros
+- remoção de god objects
 
 Ordem de execução prioriza: segurança → arquitetura → performance → qualidade → legacy cleanup.
 
